@@ -4,18 +4,12 @@
 ### POST /api/users
 Create a user
 
-### PUT /api/users
+### PUT /api/users/:userId
 Edit a users information
-
-### PUT /api/users/balance
-add or remove money from a users balance
-
-### DELETE /api/users/:userId
-delete a user only if the don't have any stock and their balance is zero
 
 ## Portfolio
 
-### GET /api/user/:userId/portfolios
+### GET /api/portfolios
 eager load all of the users portfolio data and return as an obj. Eager load to reduce external API calls.
 
 receive
@@ -28,7 +22,7 @@ receive
   "total": "relevant total data"
 }
 
-### POST /api/user/:userId/portfolios
+### POST /api/portfolios
 create a new portfolio
 
 send
@@ -44,30 +38,75 @@ receive
 
 ### PUT /api/portfolios/:portfolioId
 
-add or remove a specific stock from a portfolio
+change a portfolio's name
 
-send
-{
-  "symbol": "APPL",
-  "type": "add"
-}
+### PUT /api/portfolios/:portfolioId/balance
 
-receive
-{
-  "message": "success",
-  "symbol": "APPL",
-  "type": "add"
-}
+add or remove a from the portfolio balance
 
-DELETE /api/portfolios/:portfolioId
+### POST /api/portfolios/:portfolioId/stocks
+
+add a stock to a portfolio
+
+### DELETE /api/portfolios/:portfolioId/stocks
+
+delete a stock from a portfolio
+
+### DELETE /api/portfolios/:portfolioId
 
 delete a portfolio
 
 ## Stocks
 
-GET /api/user/:userId/stocks
+### GET /api/stocks
 
-get a list of all of the users owned stocks
+get a paginated list of all stocks
 
-POST /api/user/:userId/
+### GET /api/stocks/:stockId
 
+get data on a specific stock
+
+## Order
+
+### GET /api/orders
+
+get a users current order
+
+### POST /api/orders/:orderId/stocks
+
+add a stock to the current users order
+
+### PUT /api/orders/:orderId/stocks
+
+edit the amount of stock in a users order
+
+### DELETE /api/orders/:orderId/stocks
+
+remove a stock from the users order
+
+### DELETE /api/orders/:orderId
+
+delete a users current order
+
+## Watchlist
+
+### GET /api/users/:userId/watchlist
+
+get the current users watchlist
+
+### POST /api/users/:userId/watchlist
+add a stock to a current users watchlist
+
+### DELETE /api/users/:userId/watchlist
+remove a stock from the current users watchlist
+
+## Search
+
+### GET /api/stocks/search
+search for stocks based on stock name or symbol. 
+
+## Transactions
+
+### GET /api/session/transactions
+
+get a paginated list of all of the users transactions
