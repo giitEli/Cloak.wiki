@@ -1,3 +1,3 @@
 ## DB Schema
 
-![Cloak Schema](https://github.com/giitEli/Cloak/assets/142754194/82fa9b4f-a96e-49f8-9963-0f8bbeec116a)
+![Cloak Schema](https://github.com/giitEli/Cloak/assets/142754194/5c75ed79-c552-4e08-8e95-7d29997a8483)
