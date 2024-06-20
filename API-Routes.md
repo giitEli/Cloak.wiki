@@ -4,15 +4,51 @@
 ### POST /api/users
 Create a user
 
+send:
+{
+  "email": "users email",
+  "first": "first name",
+  "last": "last name",
+  "password": "hashed password"
+}
+
+recieve:
+{
+  "message": "success",
+  "data": {
+    "id": "users id",
+    "email": "users email",
+    "first": "first name",
+    "last": "last name"
+  }
+}
+
 ### PUT /api/users/:userId
 Edit a users information
+
+send: 
+{
+  "first": "first name",
+  "last": "last name"
+}
+
+receive:
+{
+  "message": "success",
+  "data": {
+    "id": "users id",
+    "email": "users email",
+    "first": "first name",
+    "last": "last name"
+  }
+}
 
 ## Portfolio
 
 ### GET /api/portfolios
 eager load all of the users portfolio data and return as an obj. Eager load to reduce external API calls.
 
-receive
+receive:
 {
   "message": "success",
   "data": {
@@ -25,12 +61,12 @@ receive
 ### POST /api/portfolios
 create a new portfolio
 
-send
+send:
 {
   "name": "portfolio name"
 }
 
-receive
+receive:
 {
   "message": "success",
   "name": "portfolio name"
@@ -40,7 +76,33 @@ receive
 
 change a portfolio's name
 
+send:
+{
+  "name": "portfolio name"
+}
+
+receive:
+{
+  "message": "success",
+  "name": "portfolio name"
+}
+
 ### PUT /api/portfolios/:portfolioId/balance
+
+send:
+{
+  "type": "deposit or withdraw",
+  "amount": "amount of money you want to deposit or withdraw"
+}
+
+recieve:
+{
+  "message": "success",
+  "data": {
+    "balance": "new balance"
+  }
+}
+
 
 add or remove a from the portfolio balance
 
